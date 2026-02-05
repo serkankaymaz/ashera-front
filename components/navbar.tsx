@@ -7,13 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 
 const navLinks = [
-  { label: "Home", href: "#hero" },
-  { label: "Product", href: "#product" },
-  { label: "Integrations", href: "#integrations" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Enterprise", href: "#enterprise" },
+  { label: "Nasıl Çalışır", href: "#product" },
+  { label: "Entegrasyonlar", href: "#integrations" },
+  { label: "Güvenlik", href: "#security" },
+  { label: "Fiyatlar", href: "#pricing" },
+  { label: "SSS", href: "#faq" },
 ]
 
 export function Navbar() {
@@ -70,15 +68,20 @@ export function Navbar() {
               {link.label}
             </button>
           ))}
+          <Link
+            href="/enterprise"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Kurumsal
+          </Link>
         </div>
 
         {/* CTA Button */}
         <div className="hidden lg:block">
           <Button
-            onClick={() => scrollToSection("#enterprise")}
             className="bg-foreground text-background hover:bg-foreground/90 px-6 py-2 rounded-full font-medium"
           >
-            Request a demo
+            Hemen Dene
           </Button>
         </div>
 
@@ -109,11 +112,16 @@ export function Navbar() {
                 {link.label}
               </button>
             ))}
+            <Link
+              href="/enterprise"
+              className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Kurumsal
+            </Link>
             <Button
-              onClick={() => scrollToSection("#enterprise")}
               className="bg-foreground text-background hover:bg-foreground/90 px-6 py-2 rounded-full font-medium mt-4"
             >
-              Request a demo
+              Hemen Dene
             </Button>
           </div>
         </div>

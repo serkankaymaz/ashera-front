@@ -1,262 +1,199 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { CheckCircle, MessageSquare, Zap, FileText, ArrowRight, AlertTriangle, Users, TrendingUp } from "lucide-react"
+import { 
+  Plug, MessageSquare, Zap, 
+  Calendar, Mail, FileText, CheckSquare, 
+  Clock, Sparkles, ArrowRight
+} from "lucide-react"
 
-const beforeItems = [
-  "Review meeting agenda",
-  "Identify key stakeholders",
-  "Surface deal risks",
-  "Prepare key questions",
-  "Decision process hints",
+const steps = [
+  {
+    id: "connect",
+    title: "Araçlarınızı Bağlayın",
+    description: "Kullandığınız tüm araçları tek bir yerde birleştirin. Takvim, e-posta, görev yönetimi ve daha fazlası.",
+    icon: Plug,
+  },
+  {
+    id: "ask",
+    title: "Basit Dille Sorun",
+    description: "Karmaşık komutlara gerek yok. Günlük konuşma dilinizle ne istediğinizi söyleyin.",
+    icon: MessageSquare,
+  },
+  {
+    id: "automate",
+    title: "Otomatik Olarak Halledin",
+    description: "Ashera işlerinizi anlar ve otomatik olarak gerçekleştirir. Siz sadece onaylayın.",
+    icon: Zap,
+  },
 ]
 
-const duringBriefs = [
-  { icon: AlertTriangle, color: "text-amber-500", label: "Objection detected:", value: "Security review" },
-  { icon: Users, color: "text-blue-500", label: "Decision maker mentioned:", value: "Head of RevOps" },
-  { icon: TrendingUp, color: "text-green-500", label: "Suggested next step:", value: "Book technical review" },
-]
-
-const afterSections = [
-  { title: "Summary", content: "ACME exploring enterprise solution. Security review required before procurement." },
-  { title: "Risks & Blockers", content: "Security compliance timeline unclear. Budget approval pending Q2." },
-  { title: "Next Steps", content: "Schedule technical deep-dive with CTO. Send compliance docs." },
-  { title: "Stakeholders", content: "John (Champion), Sarah (Economic Buyer), Mike (Technical)" },
-  { title: "Signals", content: "+ Strong interest in automation. - Concerned about implementation time." },
+const useCases = [
+  {
+    query: "Bu hafta ne kadar toplantım var?",
+    response: "Bu hafta 12 toplantınız var. En yoğun gün Çarşamba (4 toplantı).",
+    icon: Calendar,
+    color: "bg-blue-500",
+  },
+  {
+    query: "Okunmamış önemli e-postaları özetle",
+    response: "3 acil e-posta var: Proje teslimi, Müşteri talebi, Bütçe onayı.",
+    icon: Mail,
+    color: "bg-green-500",
+  },
+  {
+    query: "Yarınki sunumum için notları hazırla",
+    response: "Sunum notları oluşturuldu: 5 ana başlık, 12 madde, tahmini 15 dk.",
+    icon: FileText,
+    color: "bg-purple-500",
+  },
+  {
+    query: "Tamamlanmamış görevlerimi listele",
+    response: "7 açık görev: 2 bugün, 3 bu hafta, 2 gelecek hafta.",
+    icon: CheckSquare,
+    color: "bg-orange-500",
+  },
 ]
 
 export function ProductStory() {
-  const [beforeVisible, setBeforeVisible] = useState(false)
-  const [duringVisible, setDuringVisible] = useState(false)
-  const [afterVisible, setAfterVisible] = useState(false)
-  const [visibleItems, setVisibleItems] = useState<number[]>([])
-  const [visibleBriefs, setVisibleBriefs] = useState<number[]>([])
-  const [showOutputs, setShowOutputs] = useState(false)
-
-  const beforeRef = useRef<HTMLDivElement>(null)
-  const duringRef = useRef<HTMLDivElement>(null)
-  const afterRef = useRef<HTMLDivElement>(null)
+  const [activeStep, setActiveStep] = useState(0)
+  const [visibleCases, setVisibleCases] = useState<number[]>([])
+  const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (entry.target === beforeRef.current) setBeforeVisible(true)
-            if (entry.target === duringRef.current) setDuringVisible(true)
-            if (entry.target === afterRef.current) setAfterVisible(true)
-          }
-        })
+        if (entries[0].isIntersecting) {
+          // Animate use cases
+          useCases.forEach((_, index) => {
+            setTimeout(() => {
+              setVisibleCases((prev) => [...prev, index])
+            }, index * 200)
+          })
+        }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     )
 
-    if (beforeRef.current) observer.observe(beforeRef.current)
-    if (duringRef.current) observer.observe(duringRef.current)
-    if (afterRef.current) observer.observe(afterRef.current)
-
+    if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
-    if (beforeVisible) {
-      beforeItems.forEach((_, index) => {
-        setTimeout(() => {
-          setVisibleItems((prev) => [...prev, index])
-        }, index * 400)
-      })
-    }
-  }, [beforeVisible])
-
-  useEffect(() => {
-    if (duringVisible) {
-      duringBriefs.forEach((_, index) => {
-        setTimeout(() => {
-          setVisibleBriefs((prev) => [...prev, index])
-        }, index * 600)
-      })
-    }
-  }, [duringVisible])
-
-  useEffect(() => {
-    if (afterVisible) {
-      setTimeout(() => setShowOutputs(true), 1500)
-    }
-  }, [afterVisible])
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length)
+    }, 3000)
+    return () => clearInterval(interval)
+  }, [])
 
   return (
-    <section id="product" className="py-32 px-6">
+    <section id="product" className="py-32 px-6" ref={sectionRef}>
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-24">
+        {/* Header */}
+        <div className="text-center mb-20">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-balance">
-            Before. During. After.
+            Nasıl Çalışır?
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ashera works across the entire meeting lifecycle — preparing your reps, supporting them live, and automating everything after.
+            Üç basit adımda tüm günlük işlerinizi otomatikleştirin.
           </p>
         </div>
 
-        {/* Before the Call */}
-        <div ref={beforeRef} className="mb-32">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 block">Before the call</span>
-              <h3 className="text-3xl md:text-4xl font-bold mb-6">Prep plan, ready to go</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Before every meeting, Ashera generates a prep plan — agenda highlights, stakeholder context, deal risks, and questions to ask.
-              </p>
-            </div>
-            <div className="glass-card rounded-2xl p-8">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-2 h-2 rounded-full bg-foreground" />
-                <span className="text-sm font-medium">Prep Plan — ACME Discovery Call</span>
+        {/* Steps */}
+        <div className="grid md:grid-cols-3 gap-8 mb-32">
+          {steps.map((step, index) => (
+            <div 
+              key={step.id}
+              className={`relative p-8 rounded-2xl transition-all duration-500 ${
+                activeStep === index 
+                  ? "glass-card scale-105" 
+                  : "bg-secondary/30"
+              }`}
+            >
+              <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-500 ${
+                activeStep === index 
+                  ? "bg-foreground text-background" 
+                  : "bg-secondary text-muted-foreground"
+              }`}>
+                <step.icon className="w-7 h-7" />
               </div>
-              <div className="space-y-3">
-                {beforeItems.map((item, index) => (
-                  <div
-                    key={item}
-                    className={`flex items-center gap-3 transition-all duration-500 ${
-                      visibleItems.includes(index)
-                        ? "opacity-100 translate-x-0"
-                        : "opacity-0 -translate-x-4"
-                    }`}
-                  >
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    <span className="text-sm">{item}</span>
-                  </div>
-                ))}
+              <div className="absolute top-8 right-8 text-6xl font-bold text-secondary">
+                {index + 1}
               </div>
+              <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+              
+              {index < steps.length - 1 && (
+                <ArrowRight className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 text-muted-foreground/30" />
+              )}
             </div>
-          </div>
+          ))}
         </div>
 
-        {/* During the Call */}
-        <div ref={duringRef} className="mb-32">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="glass-card rounded-2xl p-8">
-                <div className="flex gap-4">
-                  {/* Meeting View */}
-                  <div className="flex-1 bg-secondary rounded-xl p-4">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-medium">JD</div>
-                      <div>
-                        <p className="font-medium text-sm">John from ACME</p>
-                        <p className="text-xs text-muted-foreground">Speaking...</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-1 mb-4">
-                      <div className="w-1 h-4 bg-green-500 rounded-full animate-pulse" />
-                      <div className="w-1 h-6 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0.1s" }} />
-                      <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0.2s" }} />
-                      <div className="w-1 h-5 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0.3s" }} />
-                    </div>
-                    <p className="text-xs text-muted-foreground italic">{'"We need to get security sign-off before we can move forward..."'}</p>
-                  </div>
-                  {/* Copilot Panel */}
-                  <div className="w-64 bg-white rounded-xl p-4 border-l-4 border-foreground shadow-lg">
-                    <div className="flex items-center gap-2 mb-4">
-                      <MessageSquare className="w-4 h-4" />
-                      <span className="text-xs font-semibold uppercase tracking-wider">Copilot</span>
-                    </div>
-                    <div className="space-y-3">
-                      {duringBriefs.map((brief, index) => (
-                        <div
-                          key={brief.label}
-                          className={`transition-all duration-500 ${
-                            visibleBriefs.includes(index)
-                              ? "opacity-100 translate-x-0"
-                              : "opacity-0 translate-x-4"
-                          }`}
-                        >
-                          <div className="flex items-start gap-2">
-                            <brief.icon className={`w-4 h-4 ${brief.color} mt-0.5 flex-shrink-0`} />
-                            <div>
-                              <p className="text-xs font-medium">{brief.label}</p>
-                              <p className="text-xs text-muted-foreground">{brief.value}</p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    {visibleBriefs.length > 0 && (
-                      <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-                        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                        <span>Typing...</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 block">During the call</span>
-              <h3 className="text-3xl md:text-4xl font-bold mb-6">Real-time intelligence</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                As the conversation flows, Ashera surfaces objections, identifies decision makers, and suggests next steps — all in real time.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* After the Call */}
-        <div ref={afterRef}>
+        {/* Use Cases */}
+        <div className="mb-20">
           <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 block">After the call</span>
-            <h3 className="text-3xl md:text-4xl font-bold mb-6">Structured outputs, synced everywhere</h3>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Post-call reports break down into structured outputs that flow directly to your CRM, Jira, and Slack.
-            </p>
+            <h3 className="text-3xl md:text-4xl font-bold mb-4">Her Şeyi Sorabilirsiniz</h3>
+            <p className="text-muted-foreground">Günlük iş akışlarınız için örnek sorgular</p>
           </div>
 
-          <div className="relative">
-            {/* Report Card */}
-            <div className={`glass-card rounded-2xl p-8 max-w-2xl mx-auto transition-all duration-700 ${showOutputs ? "opacity-50 scale-95" : "opacity-100 scale-100"}`}>
-              <div className="flex items-center gap-2 mb-6">
-                <FileText className="w-5 h-5" />
-                <span className="text-sm font-semibold">Post-Call Report — ACME Discovery</span>
-              </div>
-              <div className="grid gap-4">
-                {afterSections.map((section) => (
-                  <div key={section.title} className="p-3 bg-secondary rounded-lg">
-                    <p className="text-xs font-semibold text-muted-foreground uppercase mb-1">{section.title}</p>
-                    <p className="text-sm">{section.content}</p>
+          <div className="grid md:grid-cols-2 gap-6">
+            {useCases.map((useCase, index) => (
+              <div
+                key={useCase.query}
+                className={`glass-card rounded-2xl p-6 transition-all duration-500 ${
+                  visibleCases.includes(index)
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-8"
+                }`}
+              >
+                {/* Query */}
+                <div className="flex items-start gap-4 mb-4">
+                  <div className={`w-10 h-10 rounded-lg ${useCase.color} flex items-center justify-center text-white flex-shrink-0`}>
+                    <useCase.icon className="w-5 h-5" />
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Output Cards */}
-            {showOutputs && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex flex-wrap justify-center gap-6">
-                  <div className="bg-white rounded-xl shadow-xl p-6 w-56 animate-fade-up border-t-4 border-orange-500">
-                    <p className="text-sm font-semibold text-orange-600 mb-3">CRM Update</p>
-                    <div className="space-y-2 text-xs">
-                      <div className="flex justify-between"><span className="text-muted-foreground">Stage:</span><span>Security Review</span></div>
-                      <div className="flex justify-between"><span className="text-muted-foreground">Next Step:</span><span>Tech Review</span></div>
-                      <div className="flex justify-between"><span className="text-muted-foreground">Champion:</span><span>John</span></div>
-                    </div>
-                  </div>
-                  <div className="bg-white rounded-xl shadow-xl p-6 w-56 animate-fade-up border-t-4 border-blue-500" style={{ animationDelay: "0.15s" }}>
-                    <p className="text-sm font-semibold text-blue-600 mb-3">Jira Pack</p>
-                    <div className="space-y-2 text-xs">
-                      <div><span className="text-muted-foreground">Epic:</span> ACME Onboarding</div>
-                      <div><span className="text-muted-foreground">Task 1:</span> Send compliance docs</div>
-                      <div><span className="text-muted-foreground">Task 2:</span> Schedule CTO call</div>
-                    </div>
-                  </div>
-                  <div className="bg-white rounded-xl shadow-xl p-6 w-56 animate-fade-up border-t-4 border-purple-500" style={{ animationDelay: "0.3s" }}>
-                    <p className="text-sm font-semibold text-purple-600 mb-3">Slack Knowledge</p>
-                    <div className="space-y-2 text-xs">
-                      <div><span className="text-muted-foreground">Channel:</span> #deals</div>
-                      <div><span className="text-muted-foreground">Summary:</span> Posted</div>
-                      <div><span className="text-muted-foreground">Queryable:</span> Yes</div>
-                    </div>
+                  <div className="flex-1">
+                    <p className="text-sm text-muted-foreground mb-1">Siz:</p>
+                    <p className="font-medium">{useCase.query}</p>
                   </div>
                 </div>
+
+                {/* Response */}
+                <div className="bg-secondary/50 rounded-xl p-4 ml-14">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles className="w-4 h-4 text-foreground" />
+                    <span className="text-sm text-muted-foreground">Ashera:</span>
+                  </div>
+                  <p className="text-sm">{useCase.response}</p>
+                </div>
               </div>
-            )}
+            ))}
+          </div>
+        </div>
+
+        {/* Time Saved */}
+        <div className="glass-card rounded-3xl p-8 md:p-12 text-center">
+          <Clock className="w-12 h-12 mx-auto mb-6 text-foreground" />
+          <h3 className="text-3xl md:text-4xl font-bold mb-4">
+            Haftada Ortalama <span className="text-green-500">5 Saat</span> Kazanın
+          </h3>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
+            Kullanıcılarımız rutin işleri Ashera&apos;ya bırakarak haftada ortalama 5 saat tasarruf ediyor. 
+            Bu zamanı gerçekten önemli işlere ayırın.
+          </p>
+          <div className="flex flex-wrap justify-center gap-8">
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">2.5x</p>
+              <p className="text-sm text-muted-foreground">Daha hızlı e-posta yönetimi</p>
+            </div>
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">89%</p>
+              <p className="text-sm text-muted-foreground">Görev tamamlama oranı</p>
+            </div>
+            <div className="text-center">
+              <p className="text-4xl font-bold text-foreground">15dk</p>
+              <p className="text-sm text-muted-foreground">Günlük ortalama kullanım</p>
+            </div>
           </div>
         </div>
       </div>

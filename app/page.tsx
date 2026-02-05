@@ -2,11 +2,9 @@ import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/sections/hero"
 import { ProductStory } from "@/components/sections/product-story"
 import { Integrations } from "@/components/sections/integrations"
-import { SlackQuery } from "@/components/sections/slack-query"
-import { VideoPlaceholders } from "@/components/sections/video-placeholders"
+import { Security } from "@/components/sections/security"
 import { Pricing } from "@/components/sections/pricing"
 import { FAQ } from "@/components/sections/faq"
-import { Enterprise } from "@/components/sections/enterprise"
 import { Footer } from "@/components/footer"
 
 export default function Home() {
@@ -16,11 +14,9 @@ export default function Home() {
       <Hero />
       <ProductStory />
       <Integrations />
-      <SlackQuery />
-      <VideoPlaceholders />
+      <Security />
       <Pricing />
       <FAQ />
-      <Enterprise />
       <Footer />
     </main>
   )

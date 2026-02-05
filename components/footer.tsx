@@ -5,21 +5,22 @@ import Link from "next/link"
 
 const links = {
   product: [
-    { label: "Features", href: "#product" },
-    { label: "Integrations", href: "#integrations" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Enterprise", href: "#enterprise" },
+    { label: "Nasıl Çalışır", href: "#product" },
+    { label: "Entegrasyonlar", href: "#integrations" },
+    { label: "Fiyatlar", href: "#pricing" },
+    { label: "Kurumsal", href: "/enterprise" },
   ],
   company: [
-    { label: "About", href: "#" },
+    { label: "Hakkımızda", href: "#" },
     { label: "Blog", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Contact", href: "#enterprise" },
+    { label: "Kariyer", href: "#" },
+    { label: "İletişim", href: "#" },
   ],
   legal: [
-    { label: "Privacy", href: "#" },
-    { label: "Terms", href: "#" },
-    { label: "Security", href: "#" },
+    { label: "Gizlilik", href: "#" },
+    { label: "Kullanım Şartları", href: "#" },
+    { label: "Güvenlik", href: "#security" },
+    { label: "KVKK", href: "#" },
   ],
 }
 
@@ -52,22 +53,31 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              GTM operations, run by AI. Before, during, and after every meeting.
+              Günlük işleriniz, AI ile otomatik. Kişisel AI asistanınız.
             </p>
           </div>
 
           {/* Product Links */}
           <div>
-            <h4 className="font-semibold mb-4">Product</h4>
+            <h4 className="font-semibold mb-4">Ürün</h4>
             <ul className="space-y-3">
               {links.product.map((link) => (
                 <li key={link.label}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </button>
+                  {link.href.startsWith("#") ? (
+                    <button
+                      onClick={() => scrollToSection(link.href)}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -75,7 +85,7 @@ export function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
+            <h4 className="font-semibold mb-4">Şirket</h4>
             <ul className="space-y-3">
               {links.company.map((link) => (
                 <li key={link.label}>
@@ -92,7 +102,7 @@ export function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h4 className="font-semibold mb-4">Legal</h4>
+            <h4 className="font-semibold mb-4">Yasal</h4>
             <ul className="space-y-3">
               {links.legal.map((link) => (
                 <li key={link.label}>
@@ -110,11 +120,11 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Ashera. All rights reserved.
+            © {new Date().getFullYear()} Ashera. Tüm hakları saklıdır.
           </p>
           <div className="flex items-center gap-6">
             <span className="text-sm text-muted-foreground">
-              Built for modern GTM teams
+              Kişisel üretkenliğiniz için tasarlandı
             </span>
           </div>
         </div>

@@ -2,74 +2,68 @@
 
 import { Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 const plans = [
   {
-    name: "Starter",
-    price: "$15",
-    period: "/month",
-    description: "Individual workflows + standard integrations",
+    name: "Ücretsiz",
+    price: "0",
+    period: "/ay",
+    description: "Ashera'yı keşfetmek için ideal başlangıç",
     features: [
-      "5 meetings per month",
-      "Basic integrations (Calendar, CRM)",
-      "Post-call reports",
-      "Slack notifications",
-      "Email support",
+      "Günde 10 sorgu",
+      "2 uygulama entegrasyonu",
+      "Temel iş akışları",
+      "7 günlük geçmiş",
     ],
-    cta: "Start free trial",
+    cta: "Hemen Başla",
     highlight: false,
   },
   {
     name: "Pro",
-    price: "$25",
-    period: "/month",
-    description: "More runs + advanced workflows + priority integrations",
+    price: "49",
+    period: "/ay",
+    description: "Bireysel kullanıcılar için tam deneyim",
     features: [
-      "Unlimited meetings",
-      "All integrations (Jira, Notion, etc.)",
-      "Real-time copilot briefs",
-      "Slack query feature",
-      "Advanced analytics",
-      "Priority support",
+      "Sınırsız sorgu",
+      "Tüm uygulama entegrasyonları",
+      "Gelişmiş iş akışları",
+      "Sınırsız geçmiş",
+      "Öncelikli destek",
+      "Özel otomasyonlar",
     ],
-    cta: "Start free trial",
+    cta: "7 Gün Ücretsiz Dene",
     highlight: true,
   },
   {
-    name: "Custom",
-    price: "Contact us",
+    name: "Kurumsal",
+    price: "İletişim",
     period: "",
-    description: "Need a specific integration? We can add it.",
+    description: "Ekipler ve şirketler için özel çözümler",
     features: [
-      "Everything in Pro",
-      "Custom integrations",
-      "Dedicated onboarding",
-      "SLA guarantees",
-      "Custom workflows",
-      "Dedicated support",
+      "Pro'daki her şey",
+      "Takım yönetimi",
+      "SSO entegrasyonu",
+      "Özel API erişimi",
+      "SLA garantisi",
+      "Özel eğitim",
     ],
-    cta: "Talk to sales",
+    cta: "Satışla Görüş",
     highlight: false,
+    isEnterprise: true,
   },
 ]
 
 export function Pricing() {
-  const scrollToEnterprise = () => {
-    const element = document.querySelector("#enterprise")
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-
   return (
     <section id="pricing" className="py-32 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-            Simple pricing
+            Basit Fiyatlandırma
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-4">
-            Start with a 7-day free trial. No credit card required.
+            Ücretsiz başlayın, ihtiyacınız oldukça yükseltin.
           </p>
         </div>
 
@@ -88,6 +82,9 @@ export function Pricing() {
                   {plan.name}
                 </h3>
                 <div className="flex items-baseline gap-1 mb-3">
+                  {plan.price !== "İletişim" && (
+                    <span className={plan.highlight ? "text-background/70" : "text-muted-foreground"}>₺</span>
+                  )}
                   <span className={`text-4xl font-bold ${plan.highlight ? "text-background" : "text-foreground"}`}>
                     {plan.price}
                   </span>
@@ -113,22 +110,36 @@ export function Pricing() {
                 ))}
               </ul>
 
-              <Button
-                onClick={plan.name === "Custom" ? scrollToEnterprise : undefined}
-                className={`w-full py-6 rounded-full font-medium ${
-                  plan.highlight
-                    ? "bg-background text-foreground hover:bg-background/90"
-                    : "bg-foreground text-background hover:bg-foreground/90"
-                }`}
-              >
-                {plan.cta}
-              </Button>
+              {plan.isEnterprise ? (
+                <Button
+                  asChild
+                  className={`w-full py-6 rounded-full font-medium ${
+                    plan.highlight
+                      ? "bg-background text-foreground hover:bg-background/90"
+                      : "bg-foreground text-background hover:bg-foreground/90"
+                  }`}
+                >
+                  <Link href="/enterprise">
+                    {plan.cta}
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  className={`w-full py-6 rounded-full font-medium ${
+                    plan.highlight
+                      ? "bg-background text-foreground hover:bg-background/90"
+                      : "bg-foreground text-background hover:bg-foreground/90"
+                  }`}
+                >
+                  {plan.cta}
+                </Button>
+              )}
             </div>
           ))}
         </div>
 
         <p className="text-center text-sm text-muted-foreground mt-12">
-          7-day free trial for all plans. Cancel anytime.
+          Tüm ücretli planlarda 7 gün ücretsiz deneme. Kredi kartı gerekmez.
         </p>
       </div>
     </section>

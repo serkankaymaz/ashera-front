@@ -9,44 +9,44 @@ import {
 
 const faqs = [
   {
-    question: "What does Ashera do?",
+    question: "Ashera tam olarak ne yapıyor?",
     answer:
-      "Ashera is an AI copilot for GTM operations. It joins your meetings, provides real-time intelligence to reps, generates structured post-call reports, and automatically syncs outputs to your CRM, Jira, Slack, and other tools.",
+      "Ashera, günlük işlerinizi otomatikleştiren kişisel bir AI asistanıdır. Takvim, e-posta, görev yönetimi ve daha birçok aracınızı bağlayarak basit Türkçe sorularla tüm işlerinizi yönetmenizi sağlar.",
   },
   {
-    question: "How does it work with meetings?",
+    question: "Hangi uygulamalarla çalışıyor?",
     answer:
-      "Ashera integrates with Google Meet and Zoom. Before calls, it generates prep plans. During calls, it provides real-time briefs about objections, decision makers, and next steps. After calls, it creates structured reports and syncs them to your tools.",
+      "Google Calendar, Gmail, Outlook, Slack, WhatsApp, Notion, Todoist, Asana, Google Drive, Dropbox ve daha birçok popüler uygulama ile entegre çalışır. Sürekli yeni entegrasyonlar ekliyoruz.",
   },
   {
-    question: "Which tools can it connect to?",
+    question: "Verilerim güvende mi?",
     answer:
-      "Ashera connects to Google Calendar, Google Meet, Zoom, Slack, HubSpot, Salesforce, Notion, Airtable, Asana, Trello, and Jira. We're adding more integrations regularly.",
+      "Evet. Tüm verileriniz 256-bit AES şifreleme ile korunur. GDPR ve SOC 2 Type II uyumluyuz. Verileriniz asla AI modeli eğitimi için kullanılmaz ve üçüncü taraflarla paylaşılmaz.",
   },
   {
-    question: "Can I connect only specific tools?",
+    question: "Nasıl kullanmaya başlayabilirim?",
     answer:
-      "Yes. You choose which integrations to enable. Ashera will only sync outputs to the tools you've connected. You can add or remove integrations at any time.",
+      "Hemen ücretsiz hesap oluşturun, kullandığınız uygulamaları bağlayın ve sorularınızı sormaya başlayın. Kurulum 2 dakikadan kısa sürer.",
   },
   {
-    question: "How does Slack query work?",
+    question: "Türkçe anlıyor mu?",
     answer:
-      "You can @mention Ashera in Slack and ask natural language questions about your deals, calls, or accounts. Ashera synthesizes information from all your connected tools and call history to provide accurate, sourced answers.",
+      "Evet! Ashera tam Türkçe desteği sunar. Günlük konuşma dilinizle sorularınızı sorabilir, yanıtları Türkçe alabilirsiniz.",
   },
   {
-    question: "Do you update CRM and Jira automatically?",
+    question: "Ücretsiz deneme var mı?",
     answer:
-      "Yes. After each call, Ashera extracts structured data and automatically updates your CRM fields (stage, next steps, contacts) and creates Jira tickets (epics, tasks, acceptance criteria) based on the call content.",
+      "Evet. Ücretsiz plan ile başlayabilir veya Pro planı 7 gün ücretsiz deneyebilirsiniz. Kredi kartı gerekmez, istediğiniz zaman iptal edebilirsiniz.",
   },
   {
-    question: "Is there a free trial?",
+    question: "Mobil uygulama var mı?",
     answer:
-      "Yes. All plans include a 7-day free trial. No credit card required to start. You can upgrade, downgrade, or cancel at any time.",
+      "Şu an web üzerinden ve Slack entegrasyonu ile kullanabilirsiniz. iOS ve Android uygulamaları yakında geliyor.",
   },
   {
-    question: "How do you handle privacy and security?",
+    question: "Kurumsal kullanım için uygun mu?",
     answer:
-      "We take security seriously. All data is encrypted in transit and at rest. We're SOC 2 Type II compliant. Meeting recordings are processed securely and you control data retention. Enterprise plans include additional security features.",
+      "Evet. Kurumsal planımız ekip yönetimi, SSO, özel API erişimi ve SLA garantisi sunar. Detaylar için Kurumsal Çözümler sayfamızı ziyaret edin.",
   },
 ]
 
@@ -56,10 +56,10 @@ export function FAQ() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Frequently asked questions
+            Sıkça Sorulan Sorular
           </h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about Ashera
+            Ashera hakkında merak ettikleriniz
           </p>
         </div>
 

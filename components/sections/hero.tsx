@@ -2,44 +2,73 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles, Calendar, Mail, FileText, CheckCircle } from "lucide-react"
+import { ArrowRight, Sparkles, Video, FileText, Database, CheckCircle, Play } from "lucide-react"
 import Link from "next/link"
 
-const workflows = [
+const workflowSteps = [
   { 
-    query: "Yarınki toplantılarımı özetle", 
-    result: "3 toplantınız var: 09:00 Proje güncelleme, 14:00 Müşteri görüşmesi, 16:30 Haftalık sync",
-    icon: Calendar
+    id: "meeting",
+    title: "Toplantı",
+    description: "Google Meet / Zoom",
+    icon: Video,
+    active: true
   },
   { 
-    query: "Son e-postalarımı kategorize et", 
-    result: "5 acil, 12 bilgilendirme, 3 takip gerekli olarak sınıflandırıldı",
-    icon: Mail
+    id: "notes",
+    title: "Notlar & Analiz",
+    description: "Otomatik transkript",
+    icon: FileText,
+    active: false
   },
   { 
-    query: "Bu hafta yaptıklarımı raporla", 
-    result: "Haftalık rapor oluşturuldu: 8 görev tamamlandı, 3 devam ediyor",
-    icon: FileText
+    id: "sync",
+    title: "Sistemlere Aktar",
+    description: "CRM, Jira, Notion...",
+    icon: Database,
+    active: false
+  },
+]
+
+const demoQueries = [
+  { 
+    query: "Son toplantıdaki action item'ları Jira'ya aktar", 
+    result: "3 task oluşturuldu: Backend API, Frontend entegrasyonu, Test senaryoları",
+  },
+  { 
+    query: "Bu ayki tüm müşteri görüşmelerini özetle", 
+    result: "12 görüşme analiz edildi: 8 olumlu, 3 takip gerekli, 1 risk",
+  },
+  { 
+    query: "Geçen haftaki toplantılardan CRM'e müşteri notlarını ekle", 
+    result: "5 müşteri kaydı güncellendi: Salesforce'a senkronize edildi",
   },
 ]
 
 export function Hero() {
-  const [activeWorkflow, setActiveWorkflow] = useState(0)
+  const [activeStep, setActiveStep] = useState(0)
+  const [activeQuery, setActiveQuery] = useState(0)
   const [typing, setTyping] = useState(true)
   const [displayedText, setDisplayedText] = useState("")
 
   useEffect(() => {
+    const stepInterval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % workflowSteps.length)
+    }, 2000)
+    return () => clearInterval(stepInterval)
+  }, [])
+
+  useEffect(() => {
     const interval = setInterval(() => {
-      setActiveWorkflow((prev) => (prev + 1) % workflows.length)
+      setActiveQuery((prev) => (prev + 1) % demoQueries.length)
       setTyping(true)
       setDisplayedText("")
-    }, 5000)
+    }, 6000)
     return () => clearInterval(interval)
   }, [])
 
   useEffect(() => {
     if (typing) {
-      const text = workflows[activeWorkflow].query
+      const text = demoQueries[activeQuery].query
       let index = 0
       const typeInterval = setInterval(() => {
         if (index <= text.length) {
@@ -49,10 +78,10 @@ export function Hero() {
           setTyping(false)
           clearInterval(typeInterval)
         }
-      }, 50)
+      }, 40)
       return () => clearInterval(typeInterval)
     }
-  }, [activeWorkflow, typing])
+  }, [activeQuery, typing])
 
   return (
     <section
@@ -65,19 +94,19 @@ export function Hero() {
       {/* Content */}
       <div className="max-w-5xl mx-auto text-center relative z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-full text-sm font-medium text-muted-foreground mb-8 animate-fade-up">
-          <Sparkles className="w-4 h-4" />
-          <span>Kişisel AI asistanınız</span>
+          <Video className="w-4 h-4" />
+          <span>Toplantı bazlı iş akışı otomasyonu</span>
         </div>
 
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground mb-8 text-balance animate-fade-up">
-          Günlük işleriniz,
+          İş Akışlarınız,
           <br />
-          <span className="text-muted-foreground">AI ile otomatik.</span>
+          <span className="text-muted-foreground">AI ile Otomatik.</span>
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          Araçlarınızı bağlayın. Basit bir dille sorular sorun. 
-          İşlerinizi otomatik olarak halledin.
+          Ashera toplantılarınıza katılır, notlar çıkarır, raporlar oluşturur ve 
+          tüm çıktıları CRM, Jira ve diğer araçlarınıza otomatik olarak aktarır.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.2s" }}>
@@ -99,9 +128,49 @@ export function Hero() {
         </div>
       </div>
 
+      {/* Workflow Flow Animation */}
+      <div className="mt-16 w-full max-w-4xl mx-auto relative z-10 animate-fade-up" style={{ animationDelay: "0.3s" }}>
+        <div className="flex items-center justify-center gap-4 md:gap-8 mb-12">
+          {workflowSteps.map((step, index) => (
+            <div key={step.id} className="flex items-center">
+              <div 
+                className={`flex flex-col items-center transition-all duration-500 ${
+                  activeStep === index ? "scale-110" : "scale-100 opacity-60"
+                }`}
+              >
+                <div className={`w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center mb-2 transition-all duration-500 ${
+                  activeStep === index 
+                    ? "bg-foreground text-background shadow-xl" 
+                    : "bg-secondary text-muted-foreground"
+                }`}>
+                  <step.icon className="w-7 h-7 md:w-8 md:h-8" />
+                </div>
+                <span className="text-sm font-medium">{step.title}</span>
+                <span className="text-xs text-muted-foreground">{step.description}</span>
+              </div>
+              {index < workflowSteps.length - 1 && (
+                <div className={`hidden md:block w-16 h-0.5 mx-4 transition-all duration-500 ${
+                  activeStep > index ? "bg-foreground" : "bg-border"
+                }`} />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Interactive Demo */}
-      <div className="mt-20 w-full max-w-4xl mx-auto relative z-10 animate-fade-up" style={{ animationDelay: "0.3s" }}>
+      <div className="w-full max-w-4xl mx-auto relative z-10 animate-fade-up" style={{ animationDelay: "0.4s" }}>
         <div className="glass-card rounded-3xl p-8 md:p-12">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-foreground flex items-center justify-center">
+              <Play className="w-5 h-5 text-background" />
+            </div>
+            <div>
+              <p className="font-medium">Ashera ile Sorgulayın</p>
+              <p className="text-sm text-muted-foreground">Toplantı verileriniz her zaman elinizin altında</p>
+            </div>
+          </div>
+
           {/* Chat Interface */}
           <div className="bg-secondary/50 rounded-2xl p-6">
             {/* Input */}
@@ -121,43 +190,36 @@ export function Hero() {
             <div className={`transition-all duration-500 ${!typing ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
               <div className="bg-white rounded-xl p-6 shadow-lg border-l-4 border-foreground">
                 <div className="flex items-start gap-4">
-                  {(() => {
-                    const IconComponent = workflows[activeWorkflow].icon
-                    return <IconComponent className="w-6 h-6 text-foreground flex-shrink-0" />
-                  })()}
+                  <Database className="w-6 h-6 text-foreground flex-shrink-0" />
                   <div>
-                    <p className="text-sm text-muted-foreground mb-2">Ashera yanıtı:</p>
-                    <p className="text-foreground font-medium">{workflows[activeWorkflow].result}</p>
+                    <p className="text-sm text-muted-foreground mb-2">Ashera:</p>
+                    <p className="text-foreground font-medium">{demoQueries[activeQuery].result}</p>
                     <div className="flex items-center gap-2 mt-3">
                       <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span className="text-xs text-green-600">Otomatik tamamlandı</span>
+                      <span className="text-xs text-green-600">Sistemlere aktarıldı</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Workflow Pills */}
+            {/* Query Pills */}
             <div className="flex flex-wrap justify-center gap-3 mt-6">
-              {workflows.map((workflow, index) => (
+              {demoQueries.map((query, index) => (
                 <button
-                  key={workflow.query}
+                  key={query.query}
                   onClick={() => {
-                    setActiveWorkflow(index)
+                    setActiveQuery(index)
                     setTyping(true)
                     setDisplayedText("")
                   }}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                    activeWorkflow === index
+                    activeQuery === index
                       ? "bg-foreground text-background"
                       : "bg-white text-muted-foreground hover:bg-secondary"
                   }`}
                 >
-                  {(() => {
-                    const IconComponent = workflow.icon
-                    return <IconComponent className="w-4 h-4 inline mr-2" />
-                  })()}
-                  {workflow.query.split(" ").slice(0, 2).join(" ")}...
+                  {query.query.split(" ").slice(0, 3).join(" ")}...
                 </button>
               ))}
             </div>

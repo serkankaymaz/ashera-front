@@ -1,19 +1,19 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Calendar, Mail, MessageCircle, FileText, CheckSquare, LayoutGrid, Cloud, Smartphone } from "lucide-react"
+import { Video, Mail, FileText, CheckSquare, Cloud, Database, BarChart3, Users } from "lucide-react"
 
 const tools = [
-  { name: "Google Calendar", icon: Calendar, color: "bg-blue-500", category: "Takvim" },
+  { name: "Google Meet", icon: Video, color: "bg-green-500", category: "Toplantı" },
+  { name: "Zoom", icon: Video, color: "bg-blue-500", category: "Toplantı" },
   { name: "Gmail", icon: Mail, color: "bg-red-500", category: "E-posta" },
   { name: "Outlook", icon: Mail, color: "bg-blue-600", category: "E-posta" },
-  { name: "Slack", icon: MessageCircle, color: "bg-purple-500", category: "Mesajlaşma" },
-  { name: "WhatsApp", icon: Smartphone, color: "bg-green-500", category: "Mesajlaşma" },
+  { name: "Salesforce", icon: Database, color: "bg-blue-400", category: "CRM" },
+  { name: "HubSpot", icon: BarChart3, color: "bg-orange-500", category: "CRM" },
+  { name: "Jira", icon: CheckSquare, color: "bg-blue-600", category: "Proje" },
   { name: "Notion", icon: FileText, color: "bg-gray-800", category: "Notlar" },
-  { name: "Todoist", icon: CheckSquare, color: "bg-red-600", category: "Görevler" },
-  { name: "Asana", icon: LayoutGrid, color: "bg-orange-500", category: "Görevler" },
+  { name: "Asana", icon: Users, color: "bg-orange-400", category: "Proje" },
   { name: "Google Drive", icon: Cloud, color: "bg-yellow-500", category: "Dosyalar" },
-  { name: "Dropbox", icon: Cloud, color: "bg-blue-400", category: "Dosyalar" },
 ]
 
 export function Integrations() {
@@ -54,10 +54,11 @@ export function Integrations() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-balance">
-            Tüm Araçlarınız Tek Yerde
+            Tüm Araçlarınızla Entegre
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            En çok kullandığınız uygulamaları bağlayın. Ashera hepsini anlasın ve yönetsin.
+            Toplantı platformlarından CRM sistemlerine, proje yönetiminden dosya depolamaya - 
+            Ashera hepsini bağlar ve senkronize eder.
           </p>
         </div>
 
@@ -132,11 +133,30 @@ export function Integrations() {
           </svg>
         </div>
 
+        {/* Integration Categories */}
+        <div className="grid md:grid-cols-3 gap-6 mt-20">
+          <div className="glass-card rounded-2xl p-6 text-center">
+            <Video className="w-10 h-10 mx-auto mb-4 text-green-500" />
+            <h3 className="font-semibold mb-2">Toplantı Platformları</h3>
+            <p className="text-sm text-muted-foreground">Google Meet, Zoom, Teams - tüm toplantılarınız otomatik kaydedilir</p>
+          </div>
+          <div className="glass-card rounded-2xl p-6 text-center">
+            <Database className="w-10 h-10 mx-auto mb-4 text-blue-500" />
+            <h3 className="font-semibold mb-2">CRM Sistemleri</h3>
+            <p className="text-sm text-muted-foreground">Salesforce, HubSpot - müşteri notları otomatik senkronize</p>
+          </div>
+          <div className="glass-card rounded-2xl p-6 text-center">
+            <CheckSquare className="w-10 h-10 mx-auto mb-4 text-blue-600" />
+            <h3 className="font-semibold mb-2">Proje Yönetimi</h3>
+            <p className="text-sm text-muted-foreground">Jira, Asana, Notion - görevler otomatik oluşturulur</p>
+          </div>
+        </div>
+
         {/* Coming Soon */}
         <div className="text-center mt-16">
           <p className="text-sm text-muted-foreground mb-4">Yakında eklenecek:</p>
           <div className="flex flex-wrap justify-center gap-3">
-            {["Linear", "Figma", "Trello", "Evernote", "Apple Reminders"].map((tool) => (
+            {["Linear", "Monday.com", "Trello", "Confluence", "Microsoft Teams"].map((tool) => (
               <span
                 key={tool}
                 className="px-4 py-2 bg-white/50 rounded-full text-sm text-muted-foreground border border-border"

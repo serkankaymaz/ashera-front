@@ -6,49 +6,54 @@ import Link from "next/link"
 
 const plans = [
   {
-    name: "Ücretsiz",
-    price: "0",
+    name: "Starter",
+    price: "15",
+    currency: "$",
     period: "/ay",
-    description: "Ashera'yı keşfetmek için ideal başlangıç",
+    description: "Bireysel kullanım için temel özellikler",
     features: [
-      "Günde 10 sorgu",
-      "2 uygulama entegrasyonu",
-      "Temel iş akışları",
-      "7 günlük geçmiş",
+      "Günde 20 toplantı kaydı",
+      "5 uygulama entegrasyonu",
+      "Temel transkript ve özet",
+      "30 günlük arşiv",
+      "E-posta desteği",
     ],
     cta: "Hemen Başla",
     highlight: false,
   },
   {
     name: "Pro",
-    price: "49",
+    price: "25",
+    currency: "$",
     period: "/ay",
-    description: "Bireysel kullanıcılar için tam deneyim",
+    description: "Profesyoneller için tam deneyim",
     features: [
-      "Sınırsız sorgu",
+      "Sınırsız toplantı kaydı",
       "Tüm uygulama entegrasyonları",
-      "Gelişmiş iş akışları",
-      "Sınırsız geçmiş",
+      "Gelişmiş analiz ve raporlar",
+      "CRM & Jira entegrasyonu",
+      "Sınırsız arşiv",
       "Öncelikli destek",
-      "Özel otomasyonlar",
+      "Özel iş akışları",
     ],
     cta: "7 Gün Ücretsiz Dene",
     highlight: true,
   },
   {
-    name: "Kurumsal",
-    price: "İletişim",
+    name: "Teams",
+    price: "Contact Us",
+    currency: "",
     period: "",
-    description: "Ekipler ve şirketler için özel çözümler",
+    description: "Ekipler için özel çözümler",
     features: [
       "Pro'daki her şey",
       "Takım yönetimi",
-      "SSO entegrasyonu",
-      "Özel API erişimi",
-      "SLA garantisi",
-      "Özel eğitim",
+      "Admin paneli",
+      "Ortak arşiv ve analitik",
+      "Öncelikli onboarding",
+      "Özel fiyatlandırma",
     ],
-    cta: "Satışla Görüş",
+    cta: "İletişime Geç",
     highlight: false,
     isEnterprise: true,
   },
@@ -63,7 +68,7 @@ export function Pricing() {
             Basit Fiyatlandırma
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-4">
-            Ücretsiz başlayın, ihtiyacınız oldukça yükseltin.
+            İhtiyacınıza göre seçin. Her an plan değiştirin veya iptal edin.
           </p>
         </div>
 
@@ -82,8 +87,10 @@ export function Pricing() {
                   {plan.name}
                 </h3>
                 <div className="flex items-baseline gap-1 mb-3">
-                  {plan.price !== "İletişim" && (
-                    <span className={plan.highlight ? "text-background/70" : "text-muted-foreground"}>₺</span>
+                  {plan.currency && (
+                    <span className={plan.highlight ? "text-background/70" : "text-muted-foreground"}>
+                      {plan.currency}
+                    </span>
                   )}
                   <span className={`text-4xl font-bold ${plan.highlight ? "text-background" : "text-foreground"}`}>
                     {plan.price}

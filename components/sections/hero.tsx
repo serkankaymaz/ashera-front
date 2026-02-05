@@ -16,7 +16,7 @@ const workflowSteps = [
   { 
     id: "notes",
     title: "Notlar & Analiz",
-    description: "Otomatik transkript",
+    description: "Raporlar & Özetler",
     icon: FileText,
     active: false
   },
@@ -98,10 +98,10 @@ export function Hero() {
           <span>Toplantı bazlı iş akışı otomasyonu</span>
         </div>
 
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground mb-8 text-balance animate-fade-up">
-          İş Akışlarınız,
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 text-balance animate-fade-up">
+          <span className="bg-gradient-to-r from-foreground via-foreground/80 to-foreground bg-clip-text">İş Akışlarınız,</span>
           <br />
-          <span className="text-muted-foreground">AI ile Otomatik.</span>
+          <span className="bg-gradient-to-r from-foreground/60 via-foreground/40 to-foreground/60 bg-clip-text text-transparent">AI ile Otomatik.</span>
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-up" style={{ animationDelay: "0.1s" }}>
@@ -158,19 +158,43 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Interactive Demo */}
-      <div className="w-full max-w-4xl mx-auto relative z-10 animate-fade-up" style={{ animationDelay: "0.4s" }}>
-        <div className="glass-card rounded-3xl p-8 md:p-12">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-foreground flex items-center justify-center">
-              <Play className="w-5 h-5 text-background" />
+      {/* Video Demo Placeholder */}
+      <div className="w-full max-w-5xl mx-auto relative z-10 animate-fade-up" style={{ animationDelay: "0.4s" }}>
+        <div className="glass-card rounded-3xl p-3 md:p-4">
+          <div className="relative aspect-video bg-gradient-to-br from-secondary via-secondary/80 to-secondary/60 rounded-2xl overflow-hidden group cursor-pointer">
+            {/* Video placeholder - replace src with actual video */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-foreground/90 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-2xl">
+                  <Play className="w-8 h-8 md:w-10 md:h-10 text-background ml-1" />
+                </div>
+                <p className="text-lg md:text-xl font-medium text-foreground">Ashera Nasıl Çalışır?</p>
+                <p className="text-sm text-muted-foreground mt-1">2 dakikalık demo izleyin</p>
+              </div>
             </div>
-            <div>
-              <p className="font-medium">Ashera ile Sorgulayın</p>
-              <p className="text-sm text-muted-foreground">Toplantı verileriniz her zaman elinizin altında</p>
+            {/* Decorative elements */}
+            <div className="absolute top-4 left-4 flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-red-400" />
+              <div className="w-3 h-3 rounded-full bg-yellow-400" />
+              <div className="w-3 h-3 rounded-full bg-green-400" />
+            </div>
+            <div className="absolute bottom-4 left-4 right-4 flex items-center gap-4 opacity-60">
+              <div className="h-1 flex-1 bg-foreground/20 rounded-full">
+                <div className="h-full w-0 bg-foreground rounded-full" />
+              </div>
+              <span className="text-xs text-muted-foreground">0:00 / 2:15</span>
             </div>
           </div>
+        </div>
+      </div>
 
+      {/* Interactive Query Demo */}
+      <div className="w-full max-w-4xl mx-auto relative z-10 mt-16 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+        <div className="text-center mb-8">
+          <h3 className="text-2xl md:text-3xl font-bold mb-2">Toplantı Verilerinizi Sorgulayın</h3>
+          <p className="text-muted-foreground">Tüm toplantı notları, raporlar ve analizler parmaklarınızın ucunda</p>
+        </div>
+        <div className="glass-card rounded-3xl p-6 md:p-8">
           {/* Chat Interface */}
           <div className="bg-secondary/50 rounded-2xl p-6">
             {/* Input */}

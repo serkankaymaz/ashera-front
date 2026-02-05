@@ -78,24 +78,6 @@ export function EnterpriseContact() {
                 Sadece demo ile ilgili iletişim kuracağız.
               </p>
             </form>
-
-            {/* Trust Signals */}
-            <div className="mt-10 pt-8 border-t border-border">
-              <div className="flex flex-wrap justify-center gap-8 text-center">
-                <div>
-                  <p className="text-2xl font-bold text-foreground">500+</p>
-                  <p className="text-xs text-muted-foreground">Kurumsal müşteri</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-foreground">99.9%</p>
-                  <p className="text-xs text-muted-foreground">Uptime garantisi</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-foreground">24/7</p>
-                  <p className="text-xs text-muted-foreground">Öncelikli destek</p>
-                </div>
-              </div>
-            </div>
           </div>
         )}
       </div>

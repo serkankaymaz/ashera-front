@@ -98,10 +98,9 @@ export function Hero() {
           <span>Toplantı bazlı iş akışı otomasyonu</span>
         </div>
 
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 text-balance animate-fade-up">
-          <span className="bg-gradient-to-r from-foreground via-foreground/80 to-foreground bg-clip-text">İş Akışlarınız,</span>
-          <br />
-          <span className="bg-gradient-to-r from-foreground/60 via-foreground/40 to-foreground/60 bg-clip-text text-transparent">AI ile Otomatik.</span>
+        <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter mb-8 text-balance animate-fade-up leading-[0.95]">
+          <span className="block text-foreground">İş Akışlarınız,</span>
+          <span className="block mt-2 bg-gradient-to-r from-neutral-400 via-neutral-500 to-neutral-400 bg-clip-text text-transparent">AI ile Otomatik.</span>
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-up" style={{ animationDelay: "0.1s" }}>
